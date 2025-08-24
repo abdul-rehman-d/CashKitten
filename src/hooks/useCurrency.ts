@@ -42,12 +42,13 @@ export const useCurrencies = (baseCurrency: string = 'USD') => {
 
   const currencies: Currency[] = exchangeRates?.rates
     ? Object.entries(exchangeRates.rates).map(([code, rate]) => ({
-        code,
-        name: CURRENCY_INFO[code]?.name || code,
-        symbol: CURRENCY_INFO[code]?.symbol,
-        rate: rate as number,
-        isFavorite: favorites.includes(code),
-      }))
+      code,
+      name: CURRENCY_INFO[code].name,
+      symbol: CURRENCY_INFO[code].symbol,
+      flag: CURRENCY_INFO[code].flag,
+      rate: rate as number,
+      isFavorite: favorites.includes(code),
+    }))
     : [];
 
   // Add base currency
@@ -56,6 +57,7 @@ export const useCurrencies = (baseCurrency: string = 'USD') => {
       code: baseCurrency,
       name: CURRENCY_INFO[baseCurrency]?.name || baseCurrency,
       symbol: CURRENCY_INFO[baseCurrency]?.symbol,
+      flag: CURRENCY_INFO[baseCurrency].flag,
       rate: 1,
       isFavorite: favorites.includes(baseCurrency),
     });

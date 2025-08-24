@@ -6,8 +6,11 @@ import { Text } from 'react-native';
 import { DrawerHeaderProps } from '@react-navigation/drawer';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MenuClosed from '../assets/icons/menu-closed.svg';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // SplashScreen.preventAutoHideAsync();
+
+const queryClient = new QueryClient();
 
 export default function RootLayout() {
 	// useEffect(() => {
@@ -17,31 +20,33 @@ export default function RootLayout() {
 
 	return (
 		<GestureHandlerRootView style={{ flex: 1 }}>
-			<Drawer screenOptions={{
-				header: CustomHeader,
-			}}>
-				<Drawer.Screen
-					name="index"
-					options={{
-						drawerLabel: 'Home',
-						title: 'CashKitten',
-					}}
-				/>
-				<Drawer.Screen
-					name="about"
-					options={{
-						drawerLabel: 'About',
-						title: 'About CashKitten',
-					}}
-				/>
-				<Drawer.Screen
-					name="settings"
-					options={{
-						drawerLabel: 'Settings',
-						title: 'Settings',
-					}}
-				/>
-			</Drawer>
+			<QueryClientProvider client={queryClient}>
+				<Drawer screenOptions={{
+					header: CustomHeader,
+				}}>
+					<Drawer.Screen
+						name="index"
+						options={{
+							drawerLabel: 'Home',
+							title: 'CashKitten',
+						}}
+					/>
+					<Drawer.Screen
+						name="about"
+						options={{
+							drawerLabel: 'About',
+							title: 'About CashKitten',
+						}}
+					/>
+					<Drawer.Screen
+						name="settings"
+						options={{
+							drawerLabel: 'Settings',
+							title: 'Settings',
+						}}
+					/>
+				</Drawer>
+			</QueryClientProvider>
 		</GestureHandlerRootView>
 	);
 }

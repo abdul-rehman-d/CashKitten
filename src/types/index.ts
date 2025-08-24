@@ -1,7 +1,8 @@
 export interface Currency {
   code: string;
   name: string;
-  symbol?: string;
+  symbol: string;
+  flag: string;
   rate: number;
   isFavorite: boolean;
 }
